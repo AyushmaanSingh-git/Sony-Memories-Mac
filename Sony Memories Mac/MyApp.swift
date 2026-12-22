@@ -1,9 +1,12 @@
 import SwiftUI
 
-@main struct MyApp: App {
+@main
+struct MyApp: App {
     var body: some Scene {
-        WindowGroup {
+        WindowGroup("Sony Memories Mac") {
             ContentView()
+                .frame(minWidth: 640, minHeight: 500)
         }
+        .windowResizability(.contentMinSize)
     }
 }
