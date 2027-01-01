@@ -128,12 +128,18 @@ final class ImportCoordinator: ObservableObject {
         sourceFilename: String,
         rewrapToMP4: Bool
     ) -> (URL, String) {
-        let folderFmt = DateFormatter()
-        folderFmt.locale = Locale(identifier: "en_US_POSIX")
-        folderFmt.dateFormat = "M-d-yyyy"
+        let yearFmt = DateFormatter()
+        yearFmt.locale = Locale(identifier: "en_US_POSIX")
+        yearFmt.dateFormat = "yyyy"
 
-        let folderName = folderFmt.string(from: date)
-        let folder = root.appendingPathComponent(folderName, isDirectory: true)
+        let dayFmt = DateFormatter()
+        dayFmt.locale = Locale(identifier: "en_US_POSIX")
+        dayFmt.dateFormat = "dd-MM-yyyy"
+
+        let year = yearFmt.string(from: date)
+        let day = dayFmt.string(from: date)
+        let folder = root.appendingPathComponent(year, isDirectory: true)
+            .appendingPathComponent(day, isDirectory: true)
 
         let base = URL(fileURLWithPath: sourceFilename).deletingPathExtension().lastPathComponent
         let ext = rewrapToMP4 ? "mp4" : URL(fileURLWithPath: sourceFilename).pathExtension
@@ -146,6 +152,6 @@ final class ImportCoordinator: ObservableObject {
             target = folder.appendingPathComponent(candidateName)
             counter += 1
         }
-        return (target, "\(folderName)/\(candidateName)")
+        return (target, "\(year)/\(day)/\(candidateName)")
     }
 }

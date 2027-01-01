@@ -55,7 +55,7 @@ struct ContentView: View {
             }
 
             // Destination
-            GroupBox("Destination Root (M-D-YYYY)") {
+            GroupBox("Destination Root (YYYY/DD-MM-YYYY)") {
                 HStack {
                     Text(destination?.path ?? "Not selected")
                         .lineLimit(1)
