@@ -24,7 +24,7 @@ After moving to an Apple Silicon Mac, I hit a wall: PlayMemories Home was discon
 - **Native macOS UI (SwiftUI):** Single-window utility with live CLI health indicators, progress tracking, and a selectable monospace activity log.
 - **Auto-Detection + Manual Fallback:** Watches `/Volumes` via `NSWorkspace` mount/unmount notifications and automatically detects camera cards containing `DCIM` and/or `PRIVATE/AVCHD/BDMV/STREAM`, with a manual folder picker fallback.
 - **Duplicate-Free Incremental Imports:** Tracks already-imported files in a local JSON manifest (`~/Library/Application Support/SonyMemoriesMac/manifest.json`) keyed by `filename + byte size + fast partial SHA-256` (first 64 KB + last 64 KB + file size). Re-plugging the camera only imports new media.
-- **Automatic Date-Based Organization:** Routes imported files into `Destination/YYYY/YYYY-MM-DD/` using ExifTool capture metadata (`DateTimeOriginal` → `MediaCreateDate` → `CreateDate`), falling back to file modification date when unavailable.
+- **Automatic Date-Based Organization:** Routes imported files into `Destination/M-D-YYYY/` (no leading zeros, e.g. `1-17-2026`, `9-8-2026`) using ExifTool capture metadata (`DateTimeOriginal` → `MediaCreateDate` → `CreateDate`), falling back to file modification date when unavailable.
 - **Lossless 50p AVCHD → MP4 Rewrapping:** Remuxes `.MTS`/`.m2ts` clips to `.mp4` with FFmpeg (`-fflags +genpts -c:v copy -c:a aac -b:a 192k -movflags +faststart`) so 50 fps Sony clips play natively in QuickTime and standard macOS players with **zero video re-encoding**.
 - **Dry Run Mode:** Preview every planned copy, rewrap, and date-folder destination before writing a single byte to disk.
 - **Tool Health Checks:** Verifies `/opt/homebrew/bin/ffmpeg` and `/opt/homebrew/bin/exiftool` (`13.50+` required) at launch with clear green/orange/red status indicators.
@@ -105,7 +105,7 @@ Sony Memories Mac/
 1. Connect your **Sony Cyber-shot DSC-WX150** (USB Mass Storage mode) or insert its SD card.
 2. Confirm both **`ffmpeg`** and **`exiftool`** status dots are **green**.
 3. Click **Refresh** so the card appears in **Detected** (or click **Choose Folder…** manually).
-4. Pick a **Destination Root** folder (where `YYYY/YYYY-MM-DD/` folders will be created).
+4. Pick a **Destination Root** folder (where `M-D-YYYY/` folders such as `1-17-2026` or `9-8-2026` will be created).
 5. *(Recommended first run)* Keep **Dry Run (no files written)** toggled **ON** and click **Run Dry Test** to inspect the planned paths in the Activity Log.
 6. Toggle **Dry Run** **OFF** and click **Import New Media**.
 7. Re-running **Import New Media** skips already-imported files automatically (`SKIP (duplicate)`).
